@@ -36,13 +36,7 @@ Project cards share a built-in folder icon.
   updated file under the same name. Leave the random suffix off, set the cache
   lifetime to 60 seconds, and confirm the overwrite. Keep a copy of the current
   file if you may need to restore it.
-- **Publish:** Run `bun run publish:content listings ./portfolio-content.json` or
-  `bun run publish:content cv ./cv.pdf` to validate without uploading. Add
-  `--apply` to publish with the portfolio store's local `BLOB_READ_WRITE_TOKEN`.
-  The command saves a local copy of the previous file before writing. Keep the
-  token out of browser variables and Git.
-- **Restore:** For the PDF, publish a saved copy. For listings, bring the saved
-  listings into a fresh download of the current JSON, then publish that draft.
+- **Restore:** Upload a saved copy over the current file in the dashboard.
 
 The public files use a 60-second cache lifetime. Reload the site after the
 update propagates. If the JSON is unavailable or invalid, the site shows an

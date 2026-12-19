@@ -11,8 +11,7 @@
     "format": "bunx prettier . --write",
     "lint": "bun --bun eslint .",
     "test": "bun test",
-    "lint:fix": "bun --bun eslint . --fix && prettier . --write",
-    "publish:content": "bun scripts/publish-portfolio.ts"
+    "lint:fix": "bun --bun eslint . --fix && prettier . --write"
   },
   "lint-staged": {
     "**/*": "prettier --write --ignore-unknown"
@@ -42,7 +41,6 @@
     "@types/bun": "latest",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vercel/blob": "^3.0.0",
     "eslint": "^10.7.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
