@@ -69,6 +69,22 @@ describe('Articles', () => {
     expect(footer).toBeInTheDocument();
   });
 
+  test('links the homelabbing guide to its own portfolio page', () => {
+    renderWithProviders(<Articles />);
+
+    const guide = screen.getByRole('link', {
+      name: 'Read guide: Getting Started with Homelabbing',
+    });
+    expect(guide).toHaveAttribute(
+      'href',
+      '/articles/getting-started-with-homelabbing',
+    );
+    expect(guide).not.toHaveAttribute('target');
+    expect(
+      screen.queryByText('Use Workflow Skills for homelabbing'),
+    ).toBeNull();
+  });
+
   test('sets the correct page title', () => {
     renderWithProviders(<Articles />);
     expect(document.title).toContain('Articles');

@@ -6,10 +6,10 @@ const myArticles = [
     link: 'https://github.com/wichayutdew/pi-workflows',
   },
   {
-    title: 'Use Workflow Skills for homelabbing',
+    title: 'Getting Started with Homelabbing',
     description:
-      'Use AI coding agent skills to investigate issues, plan changes, and review homelab projects.',
-    link: 'https://github.com/wichayutdew/workflow-skills',
+      'Set up your first home server, run a service, and learn how to reach it remotely and restore it from a backup.',
+    link: '/articles/getting-started-with-homelabbing',
   },
   {
     title: 'Install Arch Linux with Limine, Ly, and Hyprland',
