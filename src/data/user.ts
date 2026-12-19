@@ -109,6 +109,20 @@ const INFO = {
       },
 
       {
+        title: 'Workflow Skills',
+        description:
+          'Portable AI coding agent skills for implementation, investigation, backlog planning, code review, and Grafana dashboards.',
+        logo: 'https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg',
+        darkModeLogo: true,
+        actions: [
+          {
+            label: 'GitHub',
+            link: 'https://github.com/wichayutdew/workflow-skills',
+          },
+        ],
+      },
+
+      {
         title: 'My Portfolio (This website!)',
         description:
           'My take on building React with Typescript as a backend engineer',
