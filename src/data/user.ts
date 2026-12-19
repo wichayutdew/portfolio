@@ -1,6 +1,6 @@
 import logoUrl from '@/assets/logo.png';
 import profileImage from '@/assets/profile.jpg';
-import cvPdf from '@/assets/cv.pdf';
+import cvPdf from '@/assets/CV - WICHAYUT PHONGPHANPANYA - 2026_12.pdf';
 import agodaLogo from '@/assets/agoda.png';
 import exxonMobilLogo from '@/assets/exxonmobil.jpeg';
 import relifnowLogo from '@/assets/relifnow.png';
@@ -104,6 +104,20 @@ const INFO = {
           {
             label: 'npm',
             link: 'https://www.npmjs.com/package/@wichayutdew/pi-workflows',
+          },
+        ],
+      },
+
+      {
+        title: 'Workflow Skills',
+        description:
+          'Portable AI coding agent skills for implementation, investigation, backlog planning, code review, and Grafana dashboards.',
+        logo: 'https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg',
+        darkModeLogo: true,
+        actions: [
+          {
+            label: 'GitHub',
+            link: 'https://github.com/wichayutdew/workflow-skills',
           },
         ],
       },
