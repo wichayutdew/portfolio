@@ -1,6 +1,6 @@
 import logoUrl from '@/assets/logo.png';
 import profileImage from '@/assets/profile.jpg';
-import cvPdf from '@/assets/cv.pdf';
+import cvPdf from '@/assets/CV - WICHAYUT PHONGPHANPANYA - 2026_12.pdf';
 import agodaLogo from '@/assets/agoda.png';
 import exxonMobilLogo from '@/assets/exxonmobil.jpeg';
 import relifnowLogo from '@/assets/relifnow.png';
