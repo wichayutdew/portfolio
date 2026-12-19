@@ -122,12 +122,12 @@ const WORKS: Array<{
     image: agodaLogo,
     location: 'Bangkok, Thailand',
     achievements: [
-      'Delivered cross-product marketing systems (Hotels, Flights, Activities), including segmented discount engine and promotion code platform, driving extra $50,000/day incremental bookings.',
-      'Built cross-sell platform bundling hotels and activities; integrated external inventory and Ads system (Google Things To Do, TikTok Go, Meta Pixel) via Apache Spark pipelines, generating $20,000/day additional revenue from daily bookings.',
-      'Leveraged LLMs to optimize SEO product content, increasing organic traffic and contributing $10,000/day incremental bookings.',
-      'Led development of a one-click GitLab CI/CD pipeline with Kubernetes and internal IaC, eliminating 3 manual steps by automating tests and release process, enabling canary deployments. Reducing deployment failures by 70%.',
-      'Designed and implemented core backend services for Agoda Activities (inventory, booking workflows, customer service portal) supporting a $500,000/day revenue product.',
-      'Automated booking status updates and escalation email workflows in customer service portal, reducing manual intervention, human error and lowering operational costs by 40%',
+      'Led technical delivery and handoff of hotel and activity bundles. Coordinated cross-sell releases across web, iOS and Android and introduced a shared plan that helped prepare seven features for launch in one sprint.',
+      'Delivered segmented discounts and promotion codes across Hotels, Flights and Activities, contributing $50K per day in incremental bookings.',
+      'Built Activities inventory and booking services, improved offer availability and pricing in search, and integrated Google Things to Do and TikTok Go via Spark pipelines.',
+      'Built Grafana and Metabase dashboards adopted by Activities Booking for experiment evaluation and rollout decisions.',
+      'Created shared AI-assisted workflows for implementation, code review and on-call triage, and coached engineers on using them.',
+      'Led GitLab CI/CD automation for Kubernetes canary releases, removing three manual steps and reducing deployment failures by 70%.',
     ],
   },
   {
