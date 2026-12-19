@@ -4,7 +4,6 @@ import cvPdf from '@/assets/CV - WICHAYUT PHONGPHANPANYA - 2026_12.pdf';
 import agodaLogo from '@/assets/agoda.png';
 import exxonMobilLogo from '@/assets/exxonmobil.jpeg';
 import relifnowLogo from '@/assets/relifnow.png';
-import dotfilesLogo from '@/assets/dotfiles.svg';
 import chulaLogo from '@/assets/chula.png';
 import skkuLogo from '@/assets/skku.svg';
 
@@ -95,7 +94,6 @@ const INFO = {
       {
         title: 'Pi Workflows',
         description: 'A declarative, pauseable workflow harness for Pi.',
-        logo: 'https://pi.dev/logo-auto.svg',
         actions: [
           {
             label: 'GitHub',
@@ -112,8 +110,6 @@ const INFO = {
         title: 'Workflow Skills',
         description:
           'Portable AI coding agent skills for implementation, investigation, backlog planning, code review, and Grafana dashboards.',
-        logo: 'https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg',
-        darkModeLogo: true,
         actions: [
           {
             label: 'GitHub',
@@ -126,8 +122,6 @@ const INFO = {
         title: 'My Portfolio (This website!)',
         description:
           'My take on building React with Typescript as a backend engineer',
-        logo: 'https://cdn.jsdelivr.net/npm/simple-icons/icons/react.svg',
-        darkModeLogo: true,
         actions: [
           {
             label: 'GitHub',
@@ -139,7 +133,6 @@ const INFO = {
       {
         title: 'My Arch Linux dotfiles',
         description: 'My go to device configuration for Arch Linux',
-        logo: dotfilesLogo,
         actions: [
           {
             label: 'GitHub',
@@ -151,7 +144,6 @@ const INFO = {
       {
         title: 'My MacOS dotfiles',
         description: 'My go to device configuration for MacOS',
-        logo: dotfilesLogo,
         actions: [
           {
             label: 'GitHub',
@@ -162,8 +154,6 @@ const INFO = {
     ] satisfies Array<{
       title: string;
       description: string;
-      logo: string;
-      darkModeLogo?: boolean;
       actions: Array<{
         label: 'GitHub' | 'npm';
         link: string;

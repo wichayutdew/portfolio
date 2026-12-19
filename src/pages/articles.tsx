@@ -6,12 +6,14 @@ import Logo from '../components/common/logo';
 import Article from '../components/homepage/article';
 
 import INFO from '../data/user';
-import myArticles from '../data/articles';
+import { usePortfolioContent } from '../components/common/portfolio-content-provider';
 import SEO from '../data/seo';
 
 import './styles/projects.css';
 
 const Articles = () => {
+  const { articles } = usePortfolioContent();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -42,8 +44,8 @@ const Articles = () => {
             </div>
 
             <div style={{ paddingTop: '40px' }}>
-              {myArticles.map((article) => (
-                <Article key={article.title} {...article} />
+              {articles.map((article) => (
+                <Article key={article.id ?? article.title} {...article} />
               ))}
             </div>
           </div>

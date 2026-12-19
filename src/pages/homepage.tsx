@@ -13,11 +13,13 @@ import Education from '../components/homepage/education';
 import Publications from '../components/homepage/publications';
 
 import INFO from '../data/user';
+import { usePortfolioContent } from '../components/common/portfolio-content-provider';
 import SEO from '../data/seo';
 
 import './styles/homepage.css';
 
 const Homepage = () => {
+  const { cv } = usePortfolioContent();
   const [stayLogo, setStayLogo] = useState(false);
   const [logoSize, setLogoSize] = useState(80);
   const [oldLogoSize, setOldLogoSize] = useState(80);
@@ -103,7 +105,7 @@ const Homepage = () => {
               />
             </a>
             <a
-              href={INFO.main.cv}
+              href={cv}
               target="_blank"
               rel="noreferrer"
               className="homepage-cv-button"

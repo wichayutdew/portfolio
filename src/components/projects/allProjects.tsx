@@ -1,17 +1,17 @@
 import Project from './project';
 
-import INFO from '../../data/user';
+import { usePortfolioContent } from '../common/portfolio-content-provider';
 
 import './styles/allProjects.css';
 
 const AllProjects = () => {
+  const { projects } = usePortfolioContent();
+
   return (
     <div className="all-projects-container">
-      {INFO.projects.list.map((project) => (
-        <div className="all-projects-project" key={project.title}>
+      {projects.map((project) => (
+        <div className="all-projects-project" key={project.id ?? project.title}>
           <Project
-            logo={project.logo}
-            darkModeLogo={project.darkModeLogo}
             title={project.title}
             description={project.description}
             actions={project.actions}

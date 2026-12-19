@@ -10,26 +10,29 @@ import Homelabbing from './pages/homelabbing';
 import Contact from './pages/contact';
 import NotFound from './pages/notfound';
 import { ThemeProvider } from './components/common/theme';
+import { PortfolioContentProvider } from './components/common/portfolio-content-provider';
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="App">
-        <Routes>
-          <Route path="/" element={<Homepage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/articles" element={<Articles />} />
-          <Route
-            path="/articles/getting-started-with-homelabbing"
-            element={<Homelabbing />}
-          />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <Analytics />
-        <SpeedInsights />
-      </div>
+      <PortfolioContentProvider>
+        <div className="App">
+          <Routes>
+            <Route path="/" element={<Homepage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/articles" element={<Articles />} />
+            <Route
+              path="/articles/getting-started-with-homelabbing"
+              element={<Homelabbing />}
+            />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <Analytics />
+          <SpeedInsights />
+        </div>
+      </PortfolioContentProvider>
     </ThemeProvider>
   );
 }

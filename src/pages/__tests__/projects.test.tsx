@@ -53,23 +53,15 @@ describe('Projects', () => {
     }
   });
 
-  test('marks the React project logo for dark-theme contrast', () => {
+  test('uses the same decorative folder icon on every card', () => {
     renderWithProviders(<Projects />);
 
-    expect(
-      screen.getByAltText('My Portfolio (This website!) logo'),
-    ).toHaveClass('project-logo-image--dark-mode');
-  });
-
-  test('uses a light render for dark-theme project logos', async () => {
-    const stylesheet = await Bun.file(
-      new URL('../../components/projects/styles/project.css', import.meta.url),
-    ).text();
-
-    expect(stylesheet).toContain(
-      ":root[data-theme='dark'] .project-logo-image--dark-mode",
-    );
-    expect(stylesheet).toContain('filter: brightness(0) invert(1);');
+    const icons = [...document.querySelectorAll('.project-logo svg')];
+    expect(icons).toHaveLength(INFO.projects.list.length);
+    for (const icon of icons) {
+      expect(icon).toHaveAttribute('data-icon', 'folder-open');
+      expect(icon).toHaveAttribute('aria-hidden', 'true');
+    }
   });
 
   test('renders labelled GitHub icon links without making project cards links', () => {
@@ -99,7 +91,7 @@ describe('Projects', () => {
     expect(stylesheet).toContain('.project-action:hover');
   });
 
-  test('renders Pi Workflows with requested logo, description, and actions', () => {
+  test('renders Pi Workflows with its description and actions', () => {
     renderWithProviders(<Projects />);
 
     const piWorkflows = INFO.projects.list.find(
@@ -108,12 +100,6 @@ describe('Projects', () => {
     expect(piWorkflows).toBeDefined();
     expect(piWorkflows!.description).toBe(
       'A declarative, pauseable workflow harness for Pi.',
-    );
-    expect(piWorkflows!.logo).toBe('https://pi.dev/logo-auto.svg');
-
-    expect(screen.getByAltText('Pi Workflows logo')).toHaveAttribute(
-      'src',
-      'https://pi.dev/logo-auto.svg',
     );
     expect(
       screen.getByRole('link', { name: 'GitHub: Pi Workflows' }),
