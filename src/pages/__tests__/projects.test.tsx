@@ -1,13 +1,17 @@
-import { describe, test, expect, afterEach } from 'bun:test';
+import { describe, test, expect, afterEach, mock } from 'bun:test';
 import { screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import { renderWithProviders, cleanup } from '../../test-utils';
 import Projects from '../projects';
-import INFO from '../../data/user';
+import {
+  renderWithPortfolio,
+  samplePortfolioManifest,
+} from '../../test-fixtures/portfolio-content';
 
 afterEach(() => {
   cleanup();
+  mock.restore();
 });
 
 describe('Projects', () => {
@@ -46,38 +50,30 @@ describe('Projects', () => {
     ).toBeInTheDocument();
   });
 
-  test('renders all project cards', () => {
-    renderWithProviders(<Projects />);
-    for (const project of INFO.projects.list) {
+  test('renders all project cards', async () => {
+    await renderWithPortfolio(<Projects />);
+    for (const project of samplePortfolioManifest.projects) {
       expect(screen.getByText(project.title)).toBeInTheDocument();
     }
   });
 
-  test('marks the React project logo for dark-theme contrast', () => {
-    renderWithProviders(<Projects />);
+  test('uses the same decorative folder icon on every card', async () => {
+    await renderWithPortfolio(<Projects />);
 
-    expect(
-      screen.getByAltText('My Portfolio (This website!) logo'),
-    ).toHaveClass('project-logo-image--dark-mode');
+    const icons = [...document.querySelectorAll('.project-logo svg')];
+    expect(icons).toHaveLength(samplePortfolioManifest.projects.length);
+    for (const icon of icons) {
+      expect(icon).toHaveAttribute('data-icon', 'folder-open');
+      expect(icon).toHaveAttribute('aria-hidden', 'true');
+    }
   });
 
-  test('uses a light render for dark-theme project logos', async () => {
-    const stylesheet = await Bun.file(
-      new URL('../../components/projects/styles/project.css', import.meta.url),
-    ).text();
-
-    expect(stylesheet).toContain(
-      ":root[data-theme='dark'] .project-logo-image--dark-mode",
-    );
-    expect(stylesheet).toContain('filter: brightness(0) invert(1);');
-  });
-
-  test('renders labelled GitHub icon links without making project cards links', () => {
-    renderWithProviders(<Projects />);
+  test('renders labelled GitHub icon links without making project cards links', async () => {
+    await renderWithPortfolio(<Projects />);
 
     expect(document.querySelectorAll('.project > a')).toHaveLength(0);
 
-    for (const project of INFO.projects.list) {
+    for (const project of samplePortfolioManifest.projects) {
       const githubAction = project.actions.find(
         (action) => action.label === 'GitHub',
       );
@@ -99,21 +95,15 @@ describe('Projects', () => {
     expect(stylesheet).toContain('.project-action:hover');
   });
 
-  test('renders Pi Workflows with requested logo, description, and actions', () => {
-    renderWithProviders(<Projects />);
+  test('renders Pi Workflows with its description and actions', async () => {
+    await renderWithPortfolio(<Projects />);
 
-    const piWorkflows = INFO.projects.list.find(
+    const piWorkflows = samplePortfolioManifest.projects.find(
       (project) => project.title === 'Pi Workflows',
     );
     expect(piWorkflows).toBeDefined();
     expect(piWorkflows!.description).toBe(
       'A declarative, pauseable workflow harness for Pi.',
-    );
-    expect(piWorkflows!.logo).toBe('https://pi.dev/logo-auto.svg');
-
-    expect(screen.getByAltText('Pi Workflows logo')).toHaveAttribute(
-      'src',
-      'https://pi.dev/logo-auto.svg',
     );
     expect(
       screen.getByRole('link', { name: 'GitHub: Pi Workflows' }),

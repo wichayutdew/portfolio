@@ -13,11 +13,13 @@ import Education from '../components/homepage/education';
 import Publications from '../components/homepage/publications';
 
 import INFO from '../data/user';
+import { usePortfolioContent } from '../components/common/portfolio-content-provider';
 import SEO from '../data/seo';
 
 import './styles/homepage.css';
 
 const Homepage = () => {
+  const content = usePortfolioContent();
   const [stayLogo, setStayLogo] = useState(false);
   const [logoSize, setLogoSize] = useState(80);
   const [oldLogoSize, setOldLogoSize] = useState(80);
@@ -102,14 +104,22 @@ const Homepage = () => {
                 className="homepage-social-icon"
               />
             </a>
-            <a
-              href={INFO.main.cv}
-              target="_blank"
-              rel="noreferrer"
-              className="homepage-cv-button"
-            >
-              <FontAwesomeIcon icon={faFilePdf} /> View my CV
-            </a>
+            {content.status === 'ready' ? (
+              <a
+                href={content.cv}
+                target="_blank"
+                rel="noreferrer"
+                className="homepage-cv-button"
+              >
+                <FontAwesomeIcon icon={faFilePdf} /> View my CV
+              </a>
+            ) : (
+              <span role="status">
+                {content.status === 'loading'
+                  ? 'Loading CV…'
+                  : 'CV unavailable'}
+              </span>
+            )}
           </div>
 
           <div className="homepage-container">

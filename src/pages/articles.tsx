@@ -6,12 +6,14 @@ import Logo from '../components/common/logo';
 import Article from '../components/homepage/article';
 
 import INFO from '../data/user';
-import myArticles from '../data/articles';
+import { usePortfolioContent } from '../components/common/portfolio-content-provider';
 import SEO from '../data/seo';
 
 import './styles/projects.css';
 
 const Articles = () => {
+  const content = usePortfolioContent();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -42,9 +44,17 @@ const Articles = () => {
             </div>
 
             <div style={{ paddingTop: '40px' }}>
-              {myArticles.map((article) => (
-                <Article key={article.title} {...article} />
-              ))}
+              {content.status === 'ready' ? (
+                content.articles.map((article) => (
+                  <Article key={article.id} {...article} />
+                ))
+              ) : (
+                <p role="status">
+                  {content.status === 'loading'
+                    ? 'Loading articles…'
+                    : 'Articles are temporarily unavailable.'}
+                </p>
+              )}
             </div>
           </div>
           <div className="page-footer">

@@ -1,13 +1,16 @@
-import { describe, test, expect, afterEach } from 'bun:test';
+import { describe, test, expect, afterEach, mock } from 'bun:test';
 import { screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import { renderWithProviders, cleanup } from '../../test-utils';
 import Homepage from '../homepage';
 import INFO from '../../data/user';
+import { publicManifestUrl } from '../../data/portfolio-content';
+import { renderWithPortfolio } from '../../test-fixtures/portfolio-content';
 
 afterEach(() => {
   cleanup();
+  mock.restore();
 });
 
 describe('Homepage', () => {
@@ -40,7 +43,18 @@ describe('Homepage', () => {
   test('renders social media links', () => {
     renderWithProviders(<Homepage />);
     const allLinks = document.querySelectorAll('a[target="_blank"]');
-    expect(allLinks.length).toBeGreaterThanOrEqual(4);
+    expect(allLinks.length).toBeGreaterThanOrEqual(3);
+  });
+
+  test('shows the CV link only after the Blob manifest loads', async () => {
+    renderWithProviders(<Homepage />);
+    expect(screen.queryByRole('link', { name: 'View my CV' })).toBeNull();
+
+    await renderWithPortfolio(<Homepage />);
+    expect(screen.getByRole('link', { name: 'View my CV' })).toHaveAttribute(
+      'href',
+      new URL('cv.pdf', publicManifestUrl).href,
+    );
   });
 
   test('renders the footer', () => {

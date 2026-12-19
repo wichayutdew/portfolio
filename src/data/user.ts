@@ -1,10 +1,8 @@
 import logoUrl from '@/assets/logo.png';
 import profileImage from '@/assets/profile.jpg';
-import cvPdf from '@/assets/CV - WICHAYUT PHONGPHANPANYA - 2026_12.pdf';
 import agodaLogo from '@/assets/agoda.png';
 import exxonMobilLogo from '@/assets/exxonmobil.jpeg';
 import relifnowLogo from '@/assets/relifnow.png';
-import dotfilesLogo from '@/assets/dotfiles.svg';
 import chulaLogo from '@/assets/chula.png';
 import skkuLogo from '@/assets/skku.svg';
 
@@ -17,7 +15,6 @@ const INFO = {
     location: 'Bangkok, Thailand',
     logo: logoUrl,
     profile: profileImage,
-    cv: cvPdf,
   },
 
   socials: {
@@ -91,84 +88,6 @@ const INFO = {
     title: "Things I've made trying to put my dent in the universe.",
     description:
       "I've worked on a variety of projects over the years and I'm proud of the progress I've made. If you're interested in any of the projects I've worked on, please feel free to check out the code and suggest any improvements or enhancements you might have in mind.",
-    list: [
-      {
-        title: 'Pi Workflows',
-        description: 'A declarative, pauseable workflow harness for Pi.',
-        logo: 'https://pi.dev/logo-auto.svg',
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/pi-workflows',
-          },
-          {
-            label: 'npm',
-            link: 'https://www.npmjs.com/package/@wichayutdew/pi-workflows',
-          },
-        ],
-      },
-
-      {
-        title: 'Workflow Skills',
-        description:
-          'Portable AI coding agent skills for implementation, investigation, backlog planning, code review, and Grafana dashboards.',
-        logo: 'https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg',
-        darkModeLogo: true,
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/workflow-skills',
-          },
-        ],
-      },
-
-      {
-        title: 'My Portfolio (This website!)',
-        description:
-          'My take on building React with Typescript as a backend engineer',
-        logo: 'https://cdn.jsdelivr.net/npm/simple-icons/icons/react.svg',
-        darkModeLogo: true,
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/portfolio',
-          },
-        ],
-      },
-
-      {
-        title: 'My Arch Linux dotfiles',
-        description: 'My go to device configuration for Arch Linux',
-        logo: dotfilesLogo,
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/dotfiles-arch',
-          },
-        ],
-      },
-
-      {
-        title: 'My MacOS dotfiles',
-        description: 'My go to device configuration for MacOS',
-        logo: dotfilesLogo,
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/dotfiles-macos',
-          },
-        ],
-      },
-    ] satisfies Array<{
-      title: string;
-      description: string;
-      logo: string;
-      darkModeLogo?: boolean;
-      actions: Array<{
-        label: 'GitHub' | 'npm';
-        link: string;
-      }>;
-    }>,
   },
 
   articles: {
@@ -203,12 +122,12 @@ const WORKS: Array<{
     image: agodaLogo,
     location: 'Bangkok, Thailand',
     achievements: [
-      'Delivered cross-product marketing systems (Hotels, Flights, Activities), including segmented discount engine and promotion code platform, driving extra $50,000/day incremental bookings.',
-      'Built cross-sell platform bundling hotels and activities; integrated external inventory and Ads system (Google Things To Do, TikTok Go, Meta Pixel) via Apache Spark pipelines, generating $20,000/day additional revenue from daily bookings.',
-      'Leveraged LLMs to optimize SEO product content, increasing organic traffic and contributing $10,000/day incremental bookings.',
-      'Led development of a one-click GitLab CI/CD pipeline with Kubernetes and internal IaC, eliminating 3 manual steps by automating tests and release process, enabling canary deployments. Reducing deployment failures by 70%.',
-      'Designed and implemented core backend services for Agoda Activities (inventory, booking workflows, customer service portal) supporting a $500,000/day revenue product.',
-      'Automated booking status updates and escalation email workflows in customer service portal, reducing manual intervention, human error and lowering operational costs by 40%',
+      'Led technical delivery and handoff of hotel and activity bundles. Coordinated cross-sell releases across web, iOS and Android and introduced a shared plan that helped prepare seven features for launch in one sprint.',
+      'Delivered segmented discounts and promotion codes across Hotels, Flights and Activities, contributing $50K per day in incremental bookings.',
+      'Built Activities inventory and booking services, improved offer availability and pricing in search, and integrated Google Things to Do and TikTok Go via Spark pipelines.',
+      'Built Grafana and Metabase dashboards adopted by Activities Booking for experiment evaluation and rollout decisions.',
+      'Created shared AI-assisted workflows for implementation, code review and on-call triage, and coached engineers on using them.',
+      'Led GitLab CI/CD automation for Kubernetes canary releases, removing three manual steps and reducing deployment failures by 70%.',
     ],
   },
   {
