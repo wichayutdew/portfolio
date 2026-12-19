@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { homelabArticlePath, isPortfolioManifest } from '../portfolio-content';
+import { isPortfolioManifest } from '../portfolio-content';
 
 const manifest = {
   schemaVersion: 1,
@@ -20,9 +20,9 @@ const manifest = {
   articles: [
     {
       id: 'homelab',
-      title: 'Getting Started with Homelabbing',
-      description: 'Run your first home server',
-      link: homelabArticlePath,
+      title: 'My take on Home lab/Home server',
+      description: 'How I built and run my Proxmox home server',
+      link: 'https://github.com/wichayutdew/homelab',
     },
   ],
   cv: { path: 'cv.pdf' },

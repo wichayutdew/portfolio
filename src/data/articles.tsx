@@ -6,10 +6,10 @@ const myArticles = [
     link: 'https://github.com/wichayutdew/pi-workflows',
   },
   {
-    title: 'Getting Started with Homelabbing',
+    title: 'My take on Home lab/Home server',
     description:
-      'Set up your first home server, run a service, and learn how to reach it remotely and restore it from a backup.',
-    link: '/articles/getting-started-with-homelabbing',
+      'How I built and run my Proxmox home server, with notes on Wi-Fi networking, Nextcloud, Pi-hole, Immich, and monitoring.',
+    link: 'https://github.com/wichayutdew/homelab',
   },
   {
     title: 'Install Arch Linux with Limine, Ly, and Hyprland',

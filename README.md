@@ -26,8 +26,7 @@ This project was created using `bun init` in bun v1.3.14. [Bun](https://bun.com)
 ## Updating portfolio content
 
 Projects, article links, and the CV come from the public `portfolio-blob` store.
-Project cards share a built-in folder icon. The homelabbing guide body stays in the
-site so its page works independently of Blob.
+Project cards share a built-in folder icon.
 
 - **Projects and articles:** Download the current
   [portfolio-content.json](https://wcpthd3ccsncxtvk.public.blob.vercel-storage.com/portfolio-content.json),

@@ -1,6 +1,5 @@
 export const publicManifestUrl =
   'https://wcpthd3ccsncxtvk.public.blob.vercel-storage.com/portfolio-content.json';
-export const homelabArticlePath = '/articles/getting-started-with-homelabbing';
 
 export interface ArticleListing {
   id?: string;
@@ -79,7 +78,7 @@ function isArticle(value: unknown): value is ListedArticle {
     hasText(value.id) &&
     hasText(value.title) &&
     hasText(value.description) &&
-    (value.link === homelabArticlePath || isHttpsUrl(value.link))
+    isHttpsUrl(value.link)
   );
 }
 
@@ -103,8 +102,6 @@ export function isPortfolioManifest(
     hasText(value.revision) &&
     isListing(value.projects, isProject) &&
     isListing(value.articles, isArticle) &&
-    value.articles.filter(({ link }) => link === homelabArticlePath).length <=
-      1 &&
     isRecord(value.cv) &&
     value.cv.path === 'cv.pdf'
   );

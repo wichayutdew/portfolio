@@ -59,6 +59,11 @@ describe('Articles', () => {
       'https://github.com/wichayutdew/dotfiles-arch/blob/master/README.md',
     );
     expect(
+      screen.getByRole('link', {
+        name: 'Read guide: My take on Home lab/Home server',
+      }),
+    ).toHaveAttribute('href', 'https://github.com/wichayutdew/homelab');
+    expect(
       screen.queryByText('No articles yet. Check back soon!'),
     ).not.toBeInTheDocument();
   });
@@ -67,22 +72,6 @@ describe('Articles', () => {
     renderWithProviders(<Articles />);
     const footer = screen.getByText(/All Rights Reserved/);
     expect(footer).toBeInTheDocument();
-  });
-
-  test('links the homelabbing guide to its own portfolio page', () => {
-    renderWithProviders(<Articles />);
-
-    const guide = screen.getByRole('link', {
-      name: 'Read guide: Getting Started with Homelabbing',
-    });
-    expect(guide).toHaveAttribute(
-      'href',
-      '/articles/getting-started-with-homelabbing',
-    );
-    expect(guide).not.toHaveAttribute('target');
-    expect(
-      screen.queryByText('Use Workflow Skills for homelabbing'),
-    ).toBeNull();
   });
 
   test('sets the correct page title', () => {
