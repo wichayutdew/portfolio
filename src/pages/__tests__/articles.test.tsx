@@ -1,12 +1,14 @@
-import { describe, test, expect, afterEach } from 'bun:test';
+import { describe, test, expect, afterEach, mock } from 'bun:test';
 import { screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import { renderWithProviders, cleanup } from '../../test-utils';
 import Articles from '../articles';
+import { renderWithPortfolio } from '../../test-fixtures/portfolio-content';
 
 afterEach(() => {
   cleanup();
+  mock.restore();
 });
 
 describe('Articles', () => {
@@ -42,8 +44,8 @@ describe('Articles', () => {
     expect(screen.getByText(/Collection/)).toBeInTheDocument();
   });
 
-  test('lists requested externally linked guides without an empty state', () => {
-    renderWithProviders(<Articles />);
+  test('lists the externally linked guides from Blob', async () => {
+    await renderWithPortfolio(<Articles />);
 
     expect(
       screen.getByRole('link', {

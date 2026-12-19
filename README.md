@@ -45,5 +45,5 @@ Project cards share a built-in folder icon.
   listings into a fresh download of the current JSON, then publish that draft.
 
 The public files use a 60-second cache lifetime. Reload the site after the
-update propagates. If the JSON is unavailable or invalid, the bundled content
-continues to render.
+update propagates. If the JSON is unavailable or invalid, the site shows an
+unavailable message for the affected content.

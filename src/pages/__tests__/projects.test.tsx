@@ -1,13 +1,17 @@
-import { describe, test, expect, afterEach } from 'bun:test';
+import { describe, test, expect, afterEach, mock } from 'bun:test';
 import { screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import { renderWithProviders, cleanup } from '../../test-utils';
 import Projects from '../projects';
-import INFO from '../../data/user';
+import {
+  renderWithPortfolio,
+  samplePortfolioManifest,
+} from '../../test-fixtures/portfolio-content';
 
 afterEach(() => {
   cleanup();
+  mock.restore();
 });
 
 describe('Projects', () => {
@@ -46,30 +50,30 @@ describe('Projects', () => {
     ).toBeInTheDocument();
   });
 
-  test('renders all project cards', () => {
-    renderWithProviders(<Projects />);
-    for (const project of INFO.projects.list) {
+  test('renders all project cards', async () => {
+    await renderWithPortfolio(<Projects />);
+    for (const project of samplePortfolioManifest.projects) {
       expect(screen.getByText(project.title)).toBeInTheDocument();
     }
   });
 
-  test('uses the same decorative folder icon on every card', () => {
-    renderWithProviders(<Projects />);
+  test('uses the same decorative folder icon on every card', async () => {
+    await renderWithPortfolio(<Projects />);
 
     const icons = [...document.querySelectorAll('.project-logo svg')];
-    expect(icons).toHaveLength(INFO.projects.list.length);
+    expect(icons).toHaveLength(samplePortfolioManifest.projects.length);
     for (const icon of icons) {
       expect(icon).toHaveAttribute('data-icon', 'folder-open');
       expect(icon).toHaveAttribute('aria-hidden', 'true');
     }
   });
 
-  test('renders labelled GitHub icon links without making project cards links', () => {
-    renderWithProviders(<Projects />);
+  test('renders labelled GitHub icon links without making project cards links', async () => {
+    await renderWithPortfolio(<Projects />);
 
     expect(document.querySelectorAll('.project > a')).toHaveLength(0);
 
-    for (const project of INFO.projects.list) {
+    for (const project of samplePortfolioManifest.projects) {
       const githubAction = project.actions.find(
         (action) => action.label === 'GitHub',
       );
@@ -91,10 +95,10 @@ describe('Projects', () => {
     expect(stylesheet).toContain('.project-action:hover');
   });
 
-  test('renders Pi Workflows with its description and actions', () => {
-    renderWithProviders(<Projects />);
+  test('renders Pi Workflows with its description and actions', async () => {
+    await renderWithPortfolio(<Projects />);
 
-    const piWorkflows = INFO.projects.list.find(
+    const piWorkflows = samplePortfolioManifest.projects.find(
       (project) => project.title === 'Pi Workflows',
     );
     expect(piWorkflows).toBeDefined();

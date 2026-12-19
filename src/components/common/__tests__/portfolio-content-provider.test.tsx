@@ -8,32 +8,13 @@ import {
   usePortfolioContent,
 } from '../portfolio-content-provider';
 
-const manifest = {
-  schemaVersion: 1,
-  revision: 'test-release',
-  projects: [
-    {
-      id: 'blob-project',
-      title: 'Blob project',
-      description: 'Published from Blob',
-      actions: [
-        { label: 'GitHub', link: 'https://github.com/wichayutdew/portfolio' },
-      ],
-    },
-  ],
-  articles: [
-    {
-      id: 'homelab',
-      title: 'My take on Home lab/Home server',
-      description: 'Home server setup',
-      link: 'https://github.com/wichayutdew/homelab',
-    },
-  ],
-  cv: { path: 'cv.pdf' },
-};
+import { samplePortfolioManifest } from '../../../test-fixtures/portfolio-content';
 
 function ContentPreview() {
-  const { projects, articles, cv } = usePortfolioContent();
+  const content = usePortfolioContent();
+  if (content.status !== 'ready') return <p>{content.status}</p>;
+
+  const { projects, articles, cv } = content;
 
   return (
     <>
@@ -58,19 +39,21 @@ afterEach(() => {
 });
 
 describe('PortfolioContentProvider', () => {
-  test('replaces the bundled content with validated Blob content', async () => {
+  test('loads validated content from Blob', async () => {
     const fetch = spyOn(globalThis, 'fetch').mockResolvedValue(
-      Response.json(manifest),
+      Response.json(samplePortfolioManifest),
     );
 
     renderPortfolio();
 
-    expect(await screen.findByText('Blob project')).toBeInTheDocument();
+    expect(await screen.findByText('Pi Workflows')).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch.mock.calls[0]?.[0]).toBe(publicManifestUrl);
     expect(
-      screen.getByRole('link', { name: 'My take on Home lab/Home server' }),
-    ).toHaveAttribute('href', 'https://github.com/wichayutdew/homelab');
+      screen.getByRole('link', {
+        name: 'Install, set up, and use pi-workflows',
+      }),
+    ).toHaveAttribute('href', 'https://github.com/wichayutdew/pi-workflows');
     expect(screen.getByRole('link', { name: 'View my CV' })).toHaveAttribute(
       'href',
       new URL('cv.pdf', publicManifestUrl).href,
@@ -87,16 +70,14 @@ describe('PortfolioContentProvider', () => {
       () => Promise.resolve(Response.json({ schemaVersion: 99 })),
     ],
     ['a network error', () => Promise.reject(new Error('Blob is unavailable'))],
-  ])('keeps bundled content after %s', async (_reason, respond) => {
+  ])('marks content unavailable after %s', async (_reason, respond) => {
     spyOn(globalThis, 'fetch').mockImplementation(respond);
 
     await act(async () => {
       renderPortfolio();
     });
 
-    expect(screen.getByText('Pi Workflows')).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'View my CV' }),
-    ).not.toHaveAttribute('href', new URL('cv.pdf', publicManifestUrl).href);
+    expect(screen.getByText('unavailable')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'View my CV' })).toBeNull();
   });
 });

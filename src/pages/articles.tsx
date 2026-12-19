@@ -12,7 +12,7 @@ import SEO from '../data/seo';
 import './styles/projects.css';
 
 const Articles = () => {
-  const { articles } = usePortfolioContent();
+  const content = usePortfolioContent();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -44,9 +44,17 @@ const Articles = () => {
             </div>
 
             <div style={{ paddingTop: '40px' }}>
-              {articles.map((article) => (
-                <Article key={article.id ?? article.title} {...article} />
-              ))}
+              {content.status === 'ready' ? (
+                content.articles.map((article) => (
+                  <Article key={article.id} {...article} />
+                ))
+              ) : (
+                <p role="status">
+                  {content.status === 'loading'
+                    ? 'Loading articles…'
+                    : 'Articles are temporarily unavailable.'}
+                </p>
+              )}
             </div>
           </div>
           <div className="page-footer">

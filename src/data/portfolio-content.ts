@@ -2,7 +2,7 @@ export const publicManifestUrl =
   'https://wcpthd3ccsncxtvk.public.blob.vercel-storage.com/portfolio-content.json';
 
 export interface ArticleListing {
-  id?: string;
+  id: string;
   title: string;
   description: string;
   link: string;
@@ -14,20 +14,17 @@ export interface ProjectAction {
 }
 
 export interface ProjectListing {
-  id?: string;
+  id: string;
   title: string;
   description: string;
   actions: ProjectAction[];
 }
 
-type ListedProject = ProjectListing & { id: string };
-type ListedArticle = ArticleListing & { id: string };
-
 interface PortfolioManifest {
   schemaVersion: 1;
   revision: string;
-  projects: ListedProject[];
-  articles: ListedArticle[];
+  projects: ProjectListing[];
+  articles: ArticleListing[];
   cv: { path: 'cv.pdf' };
 }
 
@@ -58,7 +55,7 @@ function isProjectAction(value: unknown): value is ProjectAction {
   );
 }
 
-function isProject(value: unknown): value is ListedProject {
+function isProject(value: unknown): value is ProjectListing {
   return (
     isRecord(value) &&
     hasText(value.id) &&
@@ -72,7 +69,7 @@ function isProject(value: unknown): value is ListedProject {
   );
 }
 
-function isArticle(value: unknown): value is ListedArticle {
+function isArticle(value: unknown): value is ArticleListing {
   return (
     isRecord(value) &&
     hasText(value.id) &&

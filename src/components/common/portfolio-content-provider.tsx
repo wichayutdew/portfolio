@@ -1,7 +1,5 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
-import INFO from '../../data/user';
-import myArticles from '../../data/articles';
 import {
   isPortfolioManifest,
   publicManifestUrl,
@@ -9,22 +7,20 @@ import {
   type ProjectListing,
 } from '../../data/portfolio-content';
 
-interface PortfolioContent {
-  projects: ProjectListing[];
-  articles: ArticleListing[];
-  cv: string;
-}
+type PortfolioContent =
+  | { status: 'loading' | 'unavailable' }
+  | {
+      status: 'ready';
+      projects: ProjectListing[];
+      articles: ArticleListing[];
+      cv: string;
+    };
 
-const bundledContent: PortfolioContent = {
-  projects: INFO.projects.list,
-  articles: myArticles,
-  cv: INFO.main.cv,
-};
-
-const PortfolioContentContext = createContext(bundledContent);
+const loadingContent: PortfolioContent = { status: 'loading' };
+const PortfolioContentContext = createContext<PortfolioContent>(loadingContent);
 
 function PortfolioContentProvider({ children }: { children: ReactNode }) {
-  const [content, setContent] = useState(bundledContent);
+  const [content, setContent] = useState<PortfolioContent>(loadingContent);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -33,19 +29,25 @@ function PortfolioContentProvider({ children }: { children: ReactNode }) {
         cache: 'no-cache',
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(3000)]),
       });
-      if (!response.ok) return;
+      if (!response.ok) throw new Error('Could not load portfolio content.');
 
       const data: unknown = await response.json();
-      if (controller.signal.aborted || !isPortfolioManifest(data)) return;
+      if (!isPortfolioManifest(data)) {
+        throw new Error('Invalid portfolio content.');
+      }
+      if (controller.signal.aborted) return;
 
       setContent({
+        status: 'ready',
         projects: data.projects,
         articles: data.articles,
         cv: new URL(data.cv.path, publicManifestUrl).href,
       });
     };
 
-    void loadContent().catch(() => {});
+    void loadContent().catch(() => {
+      if (!controller.signal.aborted) setContent({ status: 'unavailable' });
+    });
     return () => controller.abort();
   }, []);
 

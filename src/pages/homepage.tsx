@@ -19,7 +19,7 @@ import SEO from '../data/seo';
 import './styles/homepage.css';
 
 const Homepage = () => {
-  const { cv } = usePortfolioContent();
+  const content = usePortfolioContent();
   const [stayLogo, setStayLogo] = useState(false);
   const [logoSize, setLogoSize] = useState(80);
   const [oldLogoSize, setOldLogoSize] = useState(80);
@@ -104,14 +104,22 @@ const Homepage = () => {
                 className="homepage-social-icon"
               />
             </a>
-            <a
-              href={cv}
-              target="_blank"
-              rel="noreferrer"
-              className="homepage-cv-button"
-            >
-              <FontAwesomeIcon icon={faFilePdf} /> View my CV
-            </a>
+            {content.status === 'ready' ? (
+              <a
+                href={content.cv}
+                target="_blank"
+                rel="noreferrer"
+                className="homepage-cv-button"
+              >
+                <FontAwesomeIcon icon={faFilePdf} /> View my CV
+              </a>
+            ) : (
+              <span role="status">
+                {content.status === 'loading'
+                  ? 'Loading CV…'
+                  : 'CV unavailable'}
+              </span>
+            )}
           </div>
 
           <div className="homepage-container">

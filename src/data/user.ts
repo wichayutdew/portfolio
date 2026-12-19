@@ -1,6 +1,5 @@
 import logoUrl from '@/assets/logo.png';
 import profileImage from '@/assets/profile.jpg';
-import cvPdf from '@/assets/CV - WICHAYUT PHONGPHANPANYA - 2026_12.pdf';
 import agodaLogo from '@/assets/agoda.png';
 import exxonMobilLogo from '@/assets/exxonmobil.jpeg';
 import relifnowLogo from '@/assets/relifnow.png';
@@ -16,7 +15,6 @@ const INFO = {
     location: 'Bangkok, Thailand',
     logo: logoUrl,
     profile: profileImage,
-    cv: cvPdf,
   },
 
   socials: {
@@ -90,75 +88,6 @@ const INFO = {
     title: "Things I've made trying to put my dent in the universe.",
     description:
       "I've worked on a variety of projects over the years and I'm proud of the progress I've made. If you're interested in any of the projects I've worked on, please feel free to check out the code and suggest any improvements or enhancements you might have in mind.",
-    list: [
-      {
-        title: 'Pi Workflows',
-        description: 'A declarative, pauseable workflow harness for Pi.',
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/pi-workflows',
-          },
-          {
-            label: 'npm',
-            link: 'https://www.npmjs.com/package/@wichayutdew/pi-workflows',
-          },
-        ],
-      },
-
-      {
-        title: 'Workflow Skills',
-        description:
-          'Portable AI coding agent skills for implementation, investigation, backlog planning, code review, and Grafana dashboards.',
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/workflow-skills',
-          },
-        ],
-      },
-
-      {
-        title: 'My Portfolio (This website!)',
-        description:
-          'My take on building React with Typescript as a backend engineer',
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/portfolio',
-          },
-        ],
-      },
-
-      {
-        title: 'My Arch Linux dotfiles',
-        description: 'My go to device configuration for Arch Linux',
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/dotfiles-arch',
-          },
-        ],
-      },
-
-      {
-        title: 'My MacOS dotfiles',
-        description: 'My go to device configuration for MacOS',
-        actions: [
-          {
-            label: 'GitHub',
-            link: 'https://github.com/wichayutdew/dotfiles-macos',
-          },
-        ],
-      },
-    ] satisfies Array<{
-      title: string;
-      description: string;
-      actions: Array<{
-        label: 'GitHub' | 'npm';
-        link: string;
-      }>;
-    }>,
   },
 
   articles: {
