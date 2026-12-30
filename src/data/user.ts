@@ -29,7 +29,7 @@ const INFO = {
   about: {
     title: 'About me',
     description:
-      'Senior software engineer with 5+ years of experience in building scalable, secure and reliable applications using various frameworks and technologies. Specialized in JVM ecosystem (Java/Scala/Kotlin) and distributed architectures.',
+      'I’m a Senior Software Engineer with 6+ years of experience in software delivery. I build full-stack applications with React and TypeScript and design distributed services and APIs in Scala, Kotlin, and Java. I build AI-assisted software factory workflows for planning, implementation, code review, and CI/CD, with automated checks and human review.',
     proficiency: [
       {
         name: 'Languages/Frameworks',
@@ -122,12 +122,10 @@ const WORKS: Array<{
     image: agodaLogo,
     location: 'Bangkok, Thailand',
     achievements: [
-      'Led technical delivery and handoff of hotel and activity bundles. Coordinated cross-sell releases across web, iOS and Android and introduced a shared plan that helped prepare seven features for launch in one sprint.',
-      'Delivered segmented discounts and promotion codes across Hotels, Flights and Activities, contributing $50K per day in incremental bookings.',
-      'Built Activities inventory and booking services, improved offer availability and pricing in search, and integrated Google Things to Do and TikTok Go via Spark pipelines.',
-      'Built Grafana and Metabase dashboards adopted by Activities Booking for experiment evaluation and rollout decisions.',
-      'Created shared AI-assisted workflows for implementation, code review and on-call triage, and coached engineers on using them.',
-      'Led GitLab CI/CD automation for Kubernetes canary releases, removing three manual steps and reducing deployment failures by 70%.',
+      'Led technical delivery of hotel and activity bundles and built React and TypeScript flows that let travelers change the activity in their bundle. The bundle contributed an estimated 100 incremental activity bookings per day and laid the groundwork for cross-sell features across Agoda and external partners that now support 2,000+ bookings per day.',
+      'Helped deliver and operate the Activities marketing portfolio across metasearch (MSE), search engine optimization (SEO), pricing, and cross-sell, supporting an estimated 6,000+ bookings per day. Generalized promo code support across product lines and maintained the Activities implementation.',
+      'Introduced feature ownership and a shared release plan for Engineering and Product, helping the team get seven features ready for launch in one sprint. Standardized AI-assisted code review and automated weekly capture of triage and on-call knowledge in Hindsight, a shared knowledge base for coding agents.',
+      'Rolled out a reusable Scala pricing module to 100% of Activities search traffic after validating price parity with functional tests and dashboards. Reduced search resource usage by removing unnecessary JSON conversions.',
     ],
   },
   {
