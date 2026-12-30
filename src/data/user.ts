@@ -29,7 +29,7 @@ const INFO = {
   about: {
     title: 'About me',
     description:
-      'Senior software engineer with 5+ years of experience in building scalable, secure and reliable applications using various frameworks and technologies. Specialized in JVM ecosystem (Java/Scala/Kotlin) and distributed architectures.',
+      'I’m Dew, a Senior Software Engineer at Agoda. I build travel booking experiences across the stack, from React and TypeScript interfaces to distributed services in Scala, Kotlin, and Java. My work spans hotel and activity bundles, search and pricing, and the tests and production dashboards that help teams ship these features with confidence.',
     proficiency: [
       {
         name: 'Languages/Frameworks',
@@ -122,12 +122,10 @@ const WORKS: Array<{
     image: agodaLogo,
     location: 'Bangkok, Thailand',
     achievements: [
-      'Led technical delivery and handoff of hotel and activity bundles. Coordinated cross-sell releases across web, iOS and Android and introduced a shared plan that helped prepare seven features for launch in one sprint.',
-      'Delivered segmented discounts and promotion codes across Hotels, Flights and Activities, contributing $50K per day in incremental bookings.',
-      'Built Activities inventory and booking services, improved offer availability and pricing in search, and integrated Google Things to Do and TikTok Go via Spark pipelines.',
-      'Built Grafana and Metabase dashboards adopted by Activities Booking for experiment evaluation and rollout decisions.',
-      'Created shared AI-assisted workflows for implementation, code review and on-call triage, and coached engineers on using them.',
-      'Led GitLab CI/CD automation for Kubernetes canary releases, removing three manual steps and reducing deployment failures by 70%.',
+      'Led technical delivery of hotel and activity bundles and built React and TypeScript booking flows that let travelers change activities in a bundle.',
+      'Refactored Activities search pricing into a reusable Scala module and improved offer availability, caching, and promotion support.',
+      'Coordinated cross-sell rollouts across web, iOS, and Android. Built Grafana and Metabase dashboards that Product and a neighboring booking team used to evaluate experiments.',
+      'Improved GitLab CI/CD for Kubernetes releases and coached engineers through design reviews, testing, and production troubleshooting.',
     ],
   },
   {
