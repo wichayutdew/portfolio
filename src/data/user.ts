@@ -29,7 +29,7 @@ const INFO = {
   about: {
     title: 'About me',
     description:
-      'I’m Dew, a Senior Software Engineer at Agoda. I build travel booking experiences across the stack, from React and TypeScript interfaces to distributed services in Scala, Kotlin, and Java. My work spans hotel and activity bundles, search and pricing, and the tests and production dashboards that help teams ship these features with confidence.',
+      'I’m a Senior Software Engineer with 6+ years of experience in software delivery. I build full-stack applications with React and TypeScript and design distributed services and APIs in Scala, Kotlin, and Java. I build AI-assisted software factory workflows for planning, implementation, code review, and CI/CD, with automated checks and human review.',
     proficiency: [
       {
         name: 'Languages/Frameworks',
@@ -122,10 +122,10 @@ const WORKS: Array<{
     image: agodaLogo,
     location: 'Bangkok, Thailand',
     achievements: [
-      'Led technical delivery of hotel and activity bundles and built React and TypeScript booking flows that let travelers change activities in a bundle.',
-      'Refactored Activities search pricing into a reusable Scala module and improved offer availability, caching, and promotion support.',
-      'Coordinated cross-sell rollouts across web, iOS, and Android. Built Grafana and Metabase dashboards that Product and a neighboring booking team used to evaluate experiments.',
-      'Improved GitLab CI/CD for Kubernetes releases and coached engineers through design reviews, testing, and production troubleshooting.',
+      'Led technical delivery of hotel and activity bundles and built React and TypeScript flows that let travelers change the activity in their bundle. The bundle contributed an estimated 100 incremental activity bookings per day and laid the groundwork for cross-sell features across Agoda and external partners that now support 2,000+ bookings per day.',
+      'Helped deliver and operate the Activities marketing portfolio across metasearch (MSE), search engine optimization (SEO), pricing, and cross-sell, supporting an estimated 6,000+ bookings per day. Generalized promo code support across product lines and maintained the Activities implementation.',
+      'Introduced feature ownership and a shared release plan for Engineering and Product, helping the team get seven features ready for launch in one sprint. Standardized AI-assisted code review and automated weekly capture of triage and on-call knowledge in Hindsight, a shared knowledge base for coding agents.',
+      'Rolled out a reusable Scala pricing module to 100% of Activities search traffic after validating price parity with functional tests and dashboards. Reduced search resource usage by removing unnecessary JSON conversions.',
     ],
   },
   {
